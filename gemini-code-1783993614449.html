@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Invader</title>
+    <style>
+        body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; color: white; touch-action: none; }
+        canvas { border: 2px solid #fff; background: #111; max-width: 100%; max-height: 80vh; }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="400" height="500"></canvas>
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        let playerX = 180;
+        let bullets = [];
+        let enemies = [{x: 50, y: 50}, {x: 150, y: 50}, {x: 250, y: 50}];
+
+        function draw() {
+            ctx.clearRect(0, 0, 400, 500);
+            // プレイヤー
+            ctx.fillStyle = "lime";
+            ctx.fillRect(playerX, 450, 40, 20);
+            // 敵
+            ctx.fillStyle = "red";
+            enemies.forEach(e => ctx.fillRect(e.x, e.y, 30, 30));
+            // 弾
+            ctx.fillStyle = "yellow";
+            bullets.forEach((b, i) => {
+                b.y -= 5;
+                ctx.fillRect(b.x, b.y, 5, 10);
+                if(b.y < 0) bullets.splice(i, 1);
+            });
+            requestAnimationFrame(draw);
+        }
+
+        // 操作
+        window.addEventListener("mousemove", (e) => playerX = e.clientX - 200);
+        window.addEventListener("click", () => bullets.push({x: playerX + 17, y: 450}));
+        draw();
+    </script>
+</body>
+</html>
